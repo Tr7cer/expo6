@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primer Django</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 { color: #1a5276; font-size: 28px; margin-bottom: 8px; }
+        .subtitle { color: #666; margin-bottom: 30px; font-size: 14px; }
+
+        .form-group { display: flex; gap: 10px; margin-bottom: 30px; }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus { border-color: #2874a6; }
+
+        button[type="submit"] {
+            padding: 12px 24px;
+            background: #2874a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover { background: #1a5276; }
+
+        .lista-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        h2 { color: #333; font-size: 18px; }
+
+        .badge {
+            background: #eaf4fd;
+            color: #2874a6;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .persona {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2874a6;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .empty {
+            text-align: center;
+            color: #aaa;
+            padding: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenido</h1>
+        <p class="subtitle">Escribe tu nombre y presiona Guardar</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="nombre" placeholder="Tu nombre" required>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+
+        <div class="lista-header">
+            <h2>Nombres guardados</h2>
+            <span class="badge">{{ personas|length }}</span>
+        </div>
+
+        {% if personas %}
+            {% for persona in personas %}
+            <div class="persona">{{ persona.nombre }}</div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">Aún no hay nombres guardados. ¡Sé el primero!</div>
+        {% endif %}
+    </div>
+</body>
+</html>
